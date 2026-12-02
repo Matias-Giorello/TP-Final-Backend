@@ -2,7 +2,7 @@ import express from "express"
 import cors from "cors"
 import nodemailer from "nodemailer"
 // import { videogamesRouter } from "./routes/videogamesRouter.js"
-// import { usersRouter } from "./routes/usersRouter.js"
+import { usersRouter } from "./routes/usersRouter.js"
 import { connectMongoDb } from "./config/connectMongoDb.js"
 // import { authMiddleware } from "./middleware/authMiddleware.js"
 import dotenv from "dotenv"
@@ -66,7 +66,7 @@ app.get("/", (req, res) => {
 })
 
 // app.use("/videogames", authMiddleware, videogamesRouter)
-// app.use("/users", usersRouter)
+app.use("/users", usersRouter)
 
 app.use(errorMailMiddleware)
 
